@@ -1,0 +1,40 @@
+.back,.watch{display:inline-block;margin:32px 0;font-weight:bold;font-size:16px}
+.hero{display:grid;grid-template-columns:1.26fr 1fr;gap:7%;align-items:center;padding-bottom:45px}
+.intro h1{font-size:clamp(50px,5.1vw,74px);margin-bottom:36px}
+.intro h2,h3{font:700 21px/1.4 Arial,sans-serif;letter-spacing:-.5px;margin:20px 0 8px}
+.intro p,.part>p{font-size:19px;max-width:740px}
+.watch{color:var(--red);margin:22px 0}
+figure,dl,dd{margin:0}figcaption{text-align:center;font-size:14px;color:var(--dim);margin-top:10px}
+.demo{border-radius:24px;background:#ffdc83;padding:24px 30px;max-width:550px;margin:auto}
+.demo-top,.demo dl>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo-top{font-size:22px}.demo-top small{font:bold 14px monospace}
+.choice{display:flex;background:#fff6;border-radius:32px;margin-top:18px;padding:4px}
+button{color:var(--ink);font:bold 15px Arial;cursor:pointer;flex:1;padding:11px 4px;border-radius:32px;border:none;background:none}
+button[aria-pressed=true]{background:var(--ink);color:white}
+.demo img{height:160px;object-fit:contain;margin:4px 0}
+.sedan{background:#bfdffa}.sedan img{filter:hue-rotate(185deg)}
+dl{border-radius:14px;background:#fffdf7;padding:14px 20px;font-size:16px}
+.demo dl>div{padding:4px 0}dd{font-variant-numeric:tabular-nums;font-weight:bold}
+.demo dl>div:last-child{border-top:1px dashed #a8afb6;padding-top:12px;margin-top:8px;font-size:20px;font-weight:bold}
+.part{width:min(100%,920px);margin:auto;padding:40px 0;border-top:1px solid var(--line)}
+.part h2{margin-bottom:18px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:35px;margin-top:28px}
+.flow>div{position:relative}.flow svg{display:block;width:100%}
+.flow>div+div:before{content:'→';position:absolute;left:-29px;top:9px;font-size:22px}
+.flow p{padding:10px 4px 0;font-size:16px}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{vertical-align:top;padding:16px;border-bottom:1px solid var(--line)}th{background:var(--ink);color:white}td:first-child{font-weight:bold}
+pre{background:var(--ink);color:#e0f6ef;padding:25px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 Consolas,monospace}
+.part .note{font-size:16px;color:var(--dim)}video{border-radius:18px;aspect-ratio:8/5;background:var(--ink)}
+#video figure{margin-bottom:18px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:12px}.flow{grid-template-columns:1fr;gap:25px}.flow>div{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:12px}.flow p{padding:0}.flow>div+div:before{content:'↓';left:16%;top:-29px}.intro h1{font-size:45px;margin-bottom:20px}.part{padding:30px 0}.back{margin:22px 0}.intro p,.part>p{font-size:17px}}
+@media(max-width:600px){.demo{padding:18px}.demo img{height:125px}.demo dl>div:last-child{font-size:17px}dl{padding:12px}.demo-top{font-size:19px}figcaption{font-size:13px}.flow p{font-size:15px}table,tbody,tr,td{display:block}tr{padding:14px 0;border-bottom:1px solid var(--line)}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}td{padding:3px 0;border:0}td:before{display:block;font:700 12px monospace;color:var(--red);margin:6px 0 3px}td:first-child:before{content:'Problem'}td:nth-child(2):before{content:'Decision'}td:nth-child(3):before{content:'Why'}pre{font-size:13px;padding:14px}}
+.demo .slip,.demo .state{padding:16px 20px;background:#fffdf7;border-radius:14px}
+.slip small{font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
+.slip h3{margin:5px 0;font-size:21px}.slip p,.state span{font-size:16px}
+.demo .state{background:var(--ink);color:white;margin-top:12px}.state b,.state span{display:block}.state b{color:#ffdc83;font-size:20px}
+.demo .submit,.demo .reset{width:100%;margin-top:12px}.demo .submit{background:var(--ink);color:white}
+.demo .reset{border:1px solid; margin-bottom:0}
+.separate{margin-top:15px}
+.demo button:hover{text-decoration:underline}
+.demo button:focus-visible{outline:3px solid #ac3a20;outline-offset:2px}
+@media(max-width:620px){.demo .slip,.demo .state{padding:13px 14px}.choice button{font-size:14px}.demo-top b{font-size:18px}}

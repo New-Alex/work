@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car import calculator · Alexander Domnichev</title><link rel="stylesheet" href="../assets/site.css"><meta name="description" content="A Telegram bot combined the listing price and customs calculation so buyers could see the import total without waiting for a manual quote.">
+<meta property="og:url" content="https://new-alex.github.io/work/import-calculator/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
+<meta property="og:title" content="Car import calculator · Alexander Domnichev">
+<meta property="og:description" content="A Telegram bot combined the listing price and customs calculation so buyers could see the import total without waiting for a manual quote.">
+<meta property="og:image" content="https://new-alex.github.io/work/assets/import-og.png">
+<meta property="og:image:alt" content="Car import calculator">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/case.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html"><span>AD</span> Alexander Domnichev</a><nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a class="button" href="#contact">Contact ↓</a></nav></div></header>
+<main id="main" class="wrap"><a href="../index.html#work" class="back">← All work</a>
+<div class="hero"><div class="intro"><div class="tag">Telegram bot &amp; Mini App</div>
+<h1>What will it cost to <em>import this car?</em></h1><p class="result"><b>Result</b> Buyers got an import estimate in Telegram without waiting for a manager to calculate it.</p>
+<h2>Task</h2><p>A buyer would message the import company about a listing. A manager had to check the price and work out the total by hand.</p><a href="#video" class="watch">Watch the 24-second demo ↓</a></div>
+<figure><div class="demo import"><div class="demo-top"><b>Import estimate</b><small>USD</small></div>
+<div class="choice" role="group" aria-label="Sample listing"><button aria-pressed="true">Hatchback</button><button aria-pressed="false">Sedan</button></div>
+<img src="../assets/car.svg" alt="Illustration of a sample car">
+<p class="spec">2 years old · 1,400 cc</p>
+<dl aria-live="polite"><div><dt>Listing price</dt><dd>$12,400</dd></div><div><dt>Delivery</dt><dd>$900</dd></div><div><dt>Customs</dt><dd>$2,100</dd></div><div><dt>Fees</dt><dd>$200</dd></div><div><dt>Estimated total</dt><dd>$15,600</dd></div></dl></div><figcaption>Recreated for this page with sample data</figcaption></figure></div>
+<section class="part"><h2>What I built</h2><p>I built a Telegram bot and Mini App for car import companies. The bot took the car price from the sales site and combined it with a customs calculation.</p>
+<div class="flow"><div><svg role="img" aria-label="Listing" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#ffdc83"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Listing</text></svg><p>Read the vehicle price from the sales site.</p></div><div><svg role="img" aria-label="Customs" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#d8cefa"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Customs</text></svg><p>Get the customs calculation for that car.</p></div><div><svg role="img" aria-label="Calculator" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#bfdffa"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Calculator</text></svg><p>Combine the amounts into one estimate.</p></div><div><svg role="img" aria-label="Telegram" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#afe4cb"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Telegram</text></svg><p>Show the total to the buyer.</p></div></div></section>
+<section class="part"><h2>Decisions</h2><table><thead><tr><th>Problem</th><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>Manual entry</td><td>Read the listing price directly.</td><td>The manager can skip copying the figure.</td></tr><tr><td>Import costs</td><td>Include a customs calculation.</td><td>The buyer sees how much to budget beyond the listing price.</td></tr><tr><td>Questions in chat</td><td>Show the estimate in Telegram.</td><td>The buyer can check the price in the same conversation.</td></tr></tbody></table></section>
+<section class="part"><h2>Code idea</h2><p>I wrote this example for the demo. The sample rate changes when a car turns three. Keeping rates separate lets me change them without rewriting the calculation.</p><pre><code>const rates = {
+  delivery: 900, fees: 200,
+  perCC: { newer: 1.5, older: 2 }
+};
+
+function quote(price, age, cc, r = rates) {
+  const valid = Number.isSafeInteger;
+  if (![price, age, cc].every(valid) ||
+      age &lt; 0 || price &lt;= 0 || cc &lt;= 0) {
+    throw Error("Check vehicle data");
+  }
+  const band = age &lt; 3 ? "newer" : "older";
+  const lines = {
+    price, delivery: r.delivery,
+    customs: Math.round(cc * r.perCC[band]),
+    fees: r.fees
+  };
+  const total = Object.values(lines)
+    .reduce((sum, amount) =&gt; sum + amount, 0);
+  if (!valid(total)) throw Error("Check rates");
+  return { ...lines, total };
+}</code></pre><p class="note">These rates are fictional. The example rounds customs to whole dollars and returns each charge alongside the total. It is not a tariff guide.</p></section>
+<section class="part" id="video"><h2>Video</h2><figure><video controls playsinline preload="auto" poster="../assets/poster.png" aria-label="Car import calculator, silent demonstration" src="../assets/import.mp4"></video><figcaption>Recreated for this page with sample data</figcaption></figure>
+<p class="note">The two-year-old hatchback uses $1.50 per cc. The three-year-old sedan uses $2 per cc. With delivery and fees, the totals are $15,600 and $19,100.</p></section>
+<section class="part"><h2>Result</h2><p>The buyer could compare an advertised price with the full estimate. The manager no longer had to work out that quote by hand.</p><h3>What stays private</h3><p class="note">Client work is confidential. I can walk you through the design and show code samples on request.</p></section></main>
+<script src="../assets/quote.js"></script><script src="../assets/sample.js"></script><footer id="contact"><div class="wrap"><div class="tag">Contact</div><h2>What do you still do by hand?</h2><p>Send me a sample with private details removed and tell me what you want back.</p><a class="email" href="mailto:domnichevalexander@gmail.com">domnichevalexander@gmail.com ↗</a><div class="bottom"><a href="https://new-alex.github.io/website-demos/">Website demos ↗</a><a href="#main">Back to top ↑</a></div></div></footer></body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing monitor · Alexander Domnichev</title><link rel="stylesheet" href="../assets/site.css"><meta name="description" content="An in-house tool for about 200 job boards and tender sites. See how a missing source listing moves to manual review.">
+<meta property="og:url" content="https://new-alex.github.io/work/listing-monitor/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
+<meta property="og:title" content="Listing monitor · Alexander Domnichev">
+<meta property="og:description" content="An in-house tool for about 200 job boards and tender sites. See how a missing source listing moves to manual review.">
+<meta property="og:image" content="https://new-alex.github.io/work/assets/search-og.png">
+<meta property="og:image:alt" content="Listing monitor">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/case.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html"><span>AD</span> Alexander Domnichev</a><nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a class="button" href="#contact">Contact ↓</a></nav></div></header>
+<main id="main" class="wrap"><a href="../index.html#work" class="back">← All work</a>
+<div class="hero"><div class="intro"><div class="tag">In-house tool · Listing monitor</div>
+<h1>Which listings are <em>worth opening?</em></h1><p class="result"><b>Result</b> The monitor cut my manual search time by about 2–3 hours a day.</p>
+<h2>Task</h2><p>I had to check job boards and tender sites one by one. Even a promising summary meant another trip to the original page to check the details.</p><a href="#video" class="watch">Watch the 24-second demo ↓</a></div>
+<figure><div class="demo search"><div class="demo-top"><b>Listing review</b><small>Demo</small></div>
+<div class="choice"><button class="first" aria-pressed="true">Listed</button><button class="second" aria-pressed="false">Missing</button></div>
+<img src="../assets/search.svg" alt=""><div class="slip"><small>Candidate · R17</small><h3>Automate a stock report</h3><p class="source">Source page contains R17</p></div>
+<div class="state" role="status"><b>Source matched</b><span>Continue to shortlist</span></div></div><figcaption>Recreated for this page with sample data</figcaption></figure></div>
+<section class="part"><h2>What I built</h2><p>I built a tool for my own search across about 200 job boards and tender sites. It filtered listings against my profile. An AI check compared the card with the original page and flagged uncertain cases for me.</p>
+<div class="flow"><div><svg role="img" aria-label="Collect" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#ffdc83"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Collect</text></svg><p>Read the listings.</p></div><div><svg role="img" aria-label="Filter" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#d8cefa"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Filter</text></svg><p>Compare the work with my profile.</p></div><div><svg role="img" aria-label="Verify" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#bfdffa"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Verify</text></svg><p>Check the card against the original.</p></div><div><svg role="img" aria-label="Decide" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#afe4cb"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Decide</text></svg><p>Send uncertain cards to manual review.</p></div></div></section>
+<section class="part"><h2>Decisions</h2><table><thead><tr><th>Problem</th><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>Too many listings</td><td>Apply profile criteria first.</td><td>Spend time on likely matches.</td></tr><tr><td>Unreliable summaries</td><td>Compare with the source.</td><td>Spot details the original page does not support.</td></tr><tr><td>Missing evidence</td><td>Keep a manual review queue.</td><td>A missing listing may be temporary.</td></tr></tbody></table></section>
+<section class="part"><h2>Code idea</h2><p>Switch to Missing. This small example checks an ID and title against a sample source page. It asks for review if the match is missing, ambiguous or different.</p><pre><code>function review(card, source) {
+  if (!Array.isArray(source)) {
+    return "Source unavailable";
+  }
+  const matches = source.filter(
+    row =&gt; row &amp;&amp; card.id &amp;&amp; row.id === card.id
+  );
+  if (matches.length !== 1) {
+    return "Check listing ID";
+  }
+  const clean = s =&gt; String(s ?? '').trim()
+    .replace(/\s+/g, " ").toLowerCase();
+  if (!card.title ||
+      !clean(card.title) ||
+      clean(matches[0].title) !==
+      clean(card.title)) {
+    return "Check title";
+  }
+  return "Source matched";
+}</code></pre><p class="note">This is a local comparison with fictional listings. It makes no requests to live sites and uses no AI service.</p></section>
+<section class="part" id="video"><h2>Video</h2><figure><video controls playsinline preload="auto" poster="../assets/search-poster.png" aria-label="Listing monitor, silent demonstration" src="../assets/search.mp4"></video><figcaption>Recreated for this page with sample data</figcaption></figure>
+<p class="note">The sample card moves to manual review when its ID disappears from the source. A matching ID and title let it proceed.</p></section>
+<section class="part"><h2>Result</h2><p>I spent less time searching and could concentrate on the shortlist and the cases that needed a decision.</p><h3>What stays private</h3><p class="note">This is my own private tool. I can walk you through the design and show code samples on request.</p></section></main>
+<script src="../assets/review.js"></script><script src="../assets/search-demo.js"></script><footer id="contact"><div class="wrap"><div class="tag">Contact</div><h2>What do you still do by hand?</h2><p>Send me a sample with private details removed and tell me what you want back.</p><a class="email" href="mailto:domnichevalexander@gmail.com">domnichevalexander@gmail.com ↗</a><div class="bottom"><a href="https://new-alex.github.io/website-demos/">Website demos ↗</a><a href="#main">Back to top ↑</a></div></div></footer></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram order bot · Alexander Domnichev</title><link rel="stylesheet" href="../assets/site.css"><meta name="description" content="A typical order workflow from Telegram bots for 16 clients. Try submitting the same order twice and check the saved record.">
+<meta property="og:url" content="https://new-alex.github.io/work/order-bot/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
+<meta property="og:title" content="Telegram order bot · Alexander Domnichev">
+<meta property="og:description" content="A typical order workflow from Telegram bots for 16 clients. Try submitting the same order twice and check the saved record.">
+<meta property="og:image" content="https://new-alex.github.io/work/assets/orders-og.png">
+<meta property="og:image:alt" content="Telegram order bot">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/case.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html"><span>AD</span> Alexander Domnichev</a><nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a class="button" href="#contact">Contact ↓</a></nav></div></header>
+<main id="main" class="wrap"><a href="../index.html#work" class="back">← All work</a>
+<div class="hero"><div class="intro"><div class="tag">Telegram bots · Typical workflow</div>
+<h1>A chat request becomes <em>an order.</em></h1><p class="result"><b>Result</b> The team gets a structured order in a spreadsheet or database, ready to process.</p>
+<h2>Task</h2><p>An order can arrive across several messages. Someone has to piece together what the buyer wants and copy it into a working list.</p><a href="#video" class="watch">Watch the 24-second demo ↓</a></div>
+<figure><div class="demo orders"><div class="demo-top"><b>Telegram · Order form</b></div><img src="../assets/orders.svg" alt=""><div class="slip"><small>Sample order</small><h3>House blend · 2 bags</h3><p>Whole beans, pickup at the counter</p><button class="submit">Submit sample order</button></div>
+<div class="state" role="status"><b>Ready to send</b><span>Saved orders · 0</span></div><button class="reset">Reset example</button></div><figcaption>Recreated for this page with sample data</figcaption></figure></div>
+<section class="part"><h2>What I built</h2><p>I built Telegram bots for 16 clients. Some used menus and order forms, others used AI conversations. This is a typical workflow assembled from that work. The coffee order is fictional.</p>
+<div class="flow"><div><svg role="img" aria-label="Menu" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#ffdc83"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Menu</text></svg><p>The buyer picks a product.</p></div><div><svg role="img" aria-label="Form" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#d8cefa"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Form</text></svg><p>Collect quantity and delivery details.</p></div><div><svg role="img" aria-label="Confirm" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#bfdffa"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Confirm</text></svg><p>Let the buyer review the order.</p></div><div><svg role="img" aria-label="Record" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#afe4cb"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Record</text></svg><p>Write a row to Google Sheets or a database.</p></div></div></section>
+<section class="part"><h2>Decisions</h2><table><thead><tr><th>Problem</th><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>Scattered details</td><td>Ask for one field at a time.</td><td>Staff get consistent order information.</td></tr><tr><td>Unclear request</td><td>Show the order before submission.</td><td>The buyer can spot an incorrect quantity.</td></tr><tr><td>Two taps</td><td>In this example, reuse the same submission ID.</td><td>A retry returns the existing receipt.</td></tr></tbody></table></section>
+<section class="part"><h2>Code idea</h2><p>Try pressing Submit twice. This example gives one checkout a stable ID. A second tap with the same details returns the original receipt. A changed order needs a fresh ID.</p><pre><code>function submit(orders, id, item, quantity) {
+  if (!id || !item ||
+      !Number.isSafeInteger(quantity) ||
+      quantity &lt; 1) {
+    throw Error("Incomplete order");
+  }
+  const saved = orders.get(id);
+  if (saved) {
+    if (saved.item !== item ||
+        saved.quantity !== quantity) {
+      throw Error("Start a new order");
+    }
+    return { saved, created: false };
+  }
+  const row = { id, item, quantity };
+  orders.set(id, row);
+  return { saved: row, created: true };
+}</code></pre><p class="note">This demo keeps orders in one tab until reset or reload. For concurrent requests across servers, I would enforce a unique ID in the database.</p></section>
+<section class="part" id="video"><h2>Video</h2><figure><video controls playsinline preload="auto" poster="../assets/orders-poster.png" aria-label="Telegram order bot, silent demonstration" src="../assets/orders.mp4"></video><figcaption>Recreated for this page with sample data</figcaption></figure>
+<p class="note">The buyer submits one order and taps again. The saved count stays at one. Reset clears the sample.</p></section>
+<section class="part"><h2>Result</h2><p>A team can work from a shared order list instead of reconstructing requests from chat. The duplicate check illustrates how I would handle a retry.</p><h3>What stays private</h3><p class="note">Client work is confidential. I can walk you through the design and show code samples on request.</p></section></main>
+<script src="../assets/submit.js"></script><script src="../assets/orders-demo.js"></script><footer id="contact"><div class="wrap"><div class="tag">Contact</div><h2>What do you still do by hand?</h2><p>Send me a sample with private details removed and tell me what you want back.</p><a class="email" href="mailto:domnichevalexander@gmail.com">domnichevalexander@gmail.com ↗</a><div class="bottom"><a href="https://new-alex.github.io/website-demos/">Website demos ↗</a><a href="#main">Back to top ↑</a></div></div></footer></body></html>

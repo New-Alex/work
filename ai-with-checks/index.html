@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI answers with source checks · Alexander Domnichev</title><link rel="stylesheet" href="../assets/site.css"><meta name="description" content="See how AD Build Log links acceptance criteria to tests, and try a separate document example that withholds unsupported answers.">
+<meta property="og:url" content="https://new-alex.github.io/work/ai-with-checks/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
+<meta property="og:title" content="AI answers with source checks · Alexander Domnichev">
+<meta property="og:description" content="See how AD Build Log links acceptance criteria to tests, and try a separate document example that withholds unsupported answers.">
+<meta property="og:image" content="https://new-alex.github.io/work/assets/check-og.png">
+<meta property="og:image:alt" content="AI answers with source checks">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/case.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html"><span>AD</span> Alexander Domnichev</a><nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a class="button" href="#contact">Contact ↓</a></nav></div></header>
+<main id="main" class="wrap"><a href="../index.html#work" class="back">← All work</a>
+<div class="hero"><div class="intro"><div class="tag">AI workflows · Evidence checks</div>
+<h1>What backs up <em>the answer?</em></h1><p class="result"><b>Result</b> A reviewer can see which requirements passed and where evidence is still missing.</p>
+<h2>Task</h2><p>A coding agent can report a task as finished while a requirement remains untested. Someone has to compare that report with what the tests actually show.</p><a href="#video" class="watch">Watch the 24-second demo ↓</a></div>
+<figure><div class="demo check"><div class="demo-top"><b>Document assistant</b></div><div class="choice"><button class="first" aria-pressed="true">With source</button><button class="second" aria-pressed="false">No source</button></div><img src="../assets/check.svg" alt=""><div class="slip"><small>Sample question</small><h3>When does pickup end?</h3><p class="source">Handbook §4 · Pickup ends at 6 pm.</p></div><div class="state" role="status"><b>Source verified</b><span>Pickup ends at 6 pm.</span></div></div><figcaption>Recreated for this page with sample data</figcaption></figure></div>
+<section class="part"><h2>What I built</h2><p>I built <a href="https://github.com/New-Alex/ad-build-log">AD Build Log</a>, an open-source panel that connects each acceptance criterion to a check. A person makes the final decision.</p><p class="separate">Separately, I've worked on company document search with ChromaDB and FAISS, reporting, and integrations with OpenAI and Anthropic. The interactive example shows a document check. The diagram below describes AD Build Log.</p>
+<div class="flow"><div><svg role="img" aria-label="Task" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#ffdc83"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Task</text></svg><p>Agree on what done means.</p></div><div><svg role="img" aria-label="Criterion" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#d8cefa"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Criterion</text></svg><p>Link a requirement to a test.</p></div><div><svg role="img" aria-label="Evidence" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#bfdffa"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Evidence</text></svg><p>Check the result and flag gaps.</p></div><div><svg role="img" aria-label="Review" viewBox="0 0 180 52"><rect x="1" y="1" width="178" height="50" rx="10" fill="#afe4cb"/><text x="90" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#172841">Review</text></svg><p>Leave acceptance to the owner.</p></div></div></section>
+<section class="part"><h2>Decisions</h2><table><thead><tr><th>Problem</th><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>Vague completion claim</td><td>Write a testable criterion.</td><td>A reviewer knows what to check.</td></tr><tr><td>An unrelated test passes</td><td>Check the named test.</td><td>A green result elsewhere cannot prove this requirement.</td></tr><tr><td>Evidence is incomplete</td><td>Flag the gap for review.</td><td>The owner can ask for a specific correction.</td></tr></tbody></table></section>
+<section class="part"><h2>Code idea</h2><p>A document assistant faces a similar problem. For a factual lookup, this demo releases only the exact answer from a single approved record for the question. Try removing the source.</p><pre><code>function verify(question, draft, records) {
+  if (!Array.isArray(records) ||
+      !question || !draft?.source ||
+      !draft.text?.trim()) return null;
+
+  const found = records.filter(row =&gt;
+    row?.id === draft.source &amp;&amp;
+    row.question === question &amp;&amp;
+    row.approved === true
+  );
+  if (found.length !== 1) return null;
+  const record = found[0];
+  if (record.answer !== draft.text) {
+    return null;
+  }
+  return {
+    text: record.answer, source: record.id
+  };
+}</code></pre><p class="note">The sample uses a fictional handbook. Exact matching is useful for a fixed answer. It cannot judge an open-ended summary.</p></section>
+<section class="part" id="video"><h2>Video</h2><figure><video controls playsinline preload="auto" poster="../assets/check-poster.png" aria-label="AI answers with source checks, silent demonstration" src="../assets/check.mp4"></video><figcaption>Recreated for this page with sample data</figcaption></figure>
+<p class="note">When the handbook record is missing, the assistant asks for a source. It does not display the unverified answer.</p></section>
+<section class="part"><h2>Result</h2><p>AD Build Log gives the owner a record of checks for each requirement. In the separate document example, the reader sees an answer only when an approved record supports it.</p><h3>What stays private</h3><p class="note">AD Build Log is open source, so you can read all of its code. Client work is confidential. I can walk you through the design on request.</p></section></main>
+<script src="../assets/verify.js"></script><script src="../assets/check-demo.js"></script><footer id="contact"><div class="wrap"><div class="tag">Contact</div><h2>What do you still do by hand?</h2><p>Send me a sample with private details removed and tell me what you want back.</p><a class="email" href="mailto:domnichevalexander@gmail.com">domnichevalexander@gmail.com ↗</a><div class="bottom"><a href="https://new-alex.github.io/website-demos/">Website demos ↗</a><a href="#main">Back to top ↑</a></div></div></footer></body></html>
